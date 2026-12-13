@@ -1,4 +1,4 @@
-import EventMenu from "@/components/ui/custom/menu/eventmenu";
+import EventMenu from "@/components/base/events/menu/eventmenu";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, Settings, CalendarDays, MapPin, Users, Clock } from "lucide-react";
 import Image from "next/image";
@@ -8,11 +8,12 @@ import { EventCardData } from "@/components/base/events/cardcarousel";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { AppMap } from "@/components/ui/custom/map/appmap";
-import { FeaturedPeople } from "@/components/ui/custom/carousel/featuredpeople";
-import EventPartners, { EventPartner } from "@/components/ui/custom/eventpatners";
-import { FaqsAccordion } from "@/components/ui/custom/accordion/faq/eventfaq";
-import HostedBy, { HostedByData } from "@/components/ui/custom/host/hostedby";
-import CoHost, { CoHostData } from "@/components/ui/custom/host/cohost";
+import { FeaturedPeople } from "@/components/base/events/carousel/featuredpeople";
+import EventPartners, { EventPartner } from "@/components/base/events/eventpatners";
+import { FaqsAccordion } from "@/components/ui/custom/accordion/faq/faq";
+import HostedBy, { HostedByData } from "@/components/base/events/host/hostedby";
+import CoHost, { CoHostData } from "@/components/base/events/host/cohost";
+import CheckoutCard from "@/components/base/events/checkoutcard";
 
 const events: EventCardData[] = [
   {
@@ -27,6 +28,8 @@ const events: EventCardData[] = [
     latitude: 37.7749,
     longitude: -122.4194,
     price: "$455",
+    totalSeats: 200,
+    bookedSeats: 170,
     category: "DESIGN",
     registerUrl: "/events/event-1/register",
     eventTag: "Featured",
@@ -134,7 +137,7 @@ function EventDetailsColumns({ event }: { event: EventCardData }) {
   return (
     <section className="mx-auto w-full max-w-6xl px-6 py-14 sm:px-8">
       {/* Primary two-column content: description on the left, image on the right. */}
-      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-2 md:gap-16">
+      <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-[1.5fr_1fr] md:gap-16">
         {/* Left column: event description, separator, and manually editable schedule. */}
         <div className="w-full max-w-2xl space-y-5 text-center md:text-left">
           <h2 className="text-2xl font-semibold tracking-tight">About the Event</h2>
@@ -218,14 +221,22 @@ function EventDetailsColumns({ event }: { event: EventCardData }) {
         </div>
 
 
-        {/* Right column: event image. */}
-        <div className="relative aspect-square w-full max-w-md overflow-hidden rounded-xl md:justify-self-start">
-          <Image
-            src={event.imageSrc}
-            alt={event.imageAlt ?? event.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 28rem"
-            className="object-cover"
+        {/* Right column: event image + checkout card */}
+        <div className="flex w-full max-w-sm flex-col items-center gap-6 md:justify-self-end">
+          <div className="relative aspect-square w-full max-w-xl overflow-hidden rounded-xl">
+            <Image
+              src={event.imageSrc}
+              alt={event.imageAlt ?? event.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 36rem"
+              className="object-cover"
+            />
+          </div>
+          <CheckoutCard
+            className="w-full max-w-xl"
+            price={event.price}
+            totalSeats={event.totalSeats}
+            bookedSeats={event.bookedSeats}
           />
         </div>
       </div >
@@ -243,7 +254,7 @@ export default function EventPage({ params }: Props) {
         <div className="relative mx-auto flex h-full w-full max-w-[100rem] flex-col justify-between px-4 pb-6 pt-24 sm:px-8 lg:px-9">
           <div className="mt-6 flex items-center justify-between">
             {/* Left side */}
-            <Link href="/events" aria-label="Back to events"><ChevronLeft /></Link>
+            <Link href="/events" aria-label="Back to events"><ChevronLeft className="text-white" /></Link>
 
             {/* Right side */}
             <div className="flex gap-4">

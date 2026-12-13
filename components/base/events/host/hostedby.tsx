@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { FollowButton } from "@/components/ui/custom/button/followbutton"
 
 export type HostedByData = {
   name: string
@@ -33,9 +33,7 @@ export default function HostedBy({ host, onFollow }: HostedByProps) {
           </div>
           <h3 className="truncate text-lg font-semibold text-foreground">{host.name}</h3>
         </Link>
-        <Button type="button" variant="outline" size="sm" className="shrink-0" onClick={onFollow}>
-          Follow
-        </Button>
+        <FollowButton className="shrink-0" onFollow={onFollow} />
       </CardContent>
     </Card>
   )

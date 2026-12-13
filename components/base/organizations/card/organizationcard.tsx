@@ -2,10 +2,8 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { Check } from "lucide-react"
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
+import { FollowButton } from "@/components/ui/custom/button/followbutton"
 import { cn } from "@/lib/utils"
 
 export type OrganizationCardData = {
@@ -36,12 +34,6 @@ export function OrganizationCard({
     description,
     href = "#",
 }: OrganizationCardProps) {
-    const [isFollowing, setIsFollowing] = useState(false)
-
-    const handleFollow = () => {
-        setIsFollowing((prev) => !prev)
-    }
-
     const cardContent = (
         <Card
             data-organization-id={id}
@@ -77,26 +69,7 @@ export function OrganizationCard({
                     </div>
 
                     {/* Follow */}
-                    <Button
-                        type="button"
-                        variant={isFollowing ? "secondary" : "default"}
-                        size="sm"
-                        className="mb-[1%] rounded-md px-[1em] font-medium"
-                        onClick={(e) => {
-                            e.preventDefault()
-                            e.stopPropagation()
-                            handleFollow()
-                        }}
-                    >
-                        {isFollowing ? (
-                            <>
-                                <Check className="size-4" />
-                                Following
-                            </>
-                        ) : (
-                            "Follow"
-                        )}
-                    </Button>
+                    <FollowButton />
                 </div>
 
                 {/* Organization info */}

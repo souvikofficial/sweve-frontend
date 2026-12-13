@@ -11,7 +11,13 @@ import {
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { ChevronRight } from "lucide-react"
-import type { FeaturedPerson } from "@/components/ui/custom/carousel/featuredpeople"
+import type { FeaturedPerson } from "@/components/base/events/carousel/featuredpeople"
+
+export type TimelineItem = {
+  id?: string
+  date?: string
+  title: string
+}
 
 export type EventCardData = {
   id: string
@@ -32,6 +38,9 @@ export type EventCardData = {
   organizedBy?: string
   description?: string
   featuredPeople?: FeaturedPerson[]
+  totalSeats?: number
+  bookedSeats?: number
+  timeline?: TimelineItem[]
 }
 
 type EventCarouselProps = {
